@@ -84,8 +84,8 @@ namespace AcdUtils {
         auto ofs = std::fstream(acd_path, std::ios_base::out | std::ios_base::binary);
         for (auto const &dir_entry: std::filesystem::directory_iterator{data_path}) {
             std::filesystem::path name = dir_entry.path().filename();
-            BasicIO::write_32bit_string(ofs, name);
-            std::vector<char> plain_data = BasicIO::read_file(dir_entry.path());
+            BasicIO::write_32bit_string(ofs, name.string());
+            std::vector<char> plain_data = BasicIO::read_file(dir_entry.path().string());
             std::vector<int32_t> encrypted_data = encrypt_acd_buffer(plain_data, key);
             BasicIO::write_buffer(ofs, reinterpret_cast<char *>(encrypted_data.data()),
                                   encrypted_data.size() * sizeof(int32_t));
